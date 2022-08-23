@@ -1,4 +1,4 @@
-# Dokumentace - public API
+# Dokumentace k veřejnému API
 
 Vítejte na stránkách oficiální dokumentace k veřejnému API turnajového softwaru [doplň jméno]. Autorem resource serveru, včetně tohoto API, je Martin Sedmihradský.
 
