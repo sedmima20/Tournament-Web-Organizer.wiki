@@ -1,0 +1,1 @@
+Vítejte na wikipedii turnajového softwaru [doplň název].
