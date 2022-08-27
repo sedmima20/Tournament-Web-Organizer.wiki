@@ -40,3 +40,75 @@ API se nachází na [této adrese](https://sedmima20.sps-prosek.cz/projekty/php/
 Součástí dat odesílaných v požadavku VŽDY musí být existující název koncového bodu (klíč: `endpoint`). V opačném případě bude vrácen stavový kód `400 Bad Request` (v případě nezadání koncového bodu) nebo `404 Not Found` (v případě zadání neexistujícího koncového bodu). Dále pak mohou být vyžadovány další povinné atributy v návaznosti na konkrétní koncové body. Seznam všech dostupných koncových bodů a jejich podrobný popis (včetně vyžadovaných dat, stavových kódů a návratových hodnot) se nachází dále v této dokumentaci.
 
 Ujistěte se, že krom stavových kódů u jednotlivých koncových bodů vaše aplikace počítá i se stavovým kódem `500 Internal Server Error` v případě, že dojde k neočekávané chybě na straně serveru.
+
+## Koncové body - oprávnění
+
+### is_token_valid
+
+Zkontroluje platnost tokenu.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("is_token_valid") (povinné)
+* _string_ `token` (povinné)
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _boolean: true_
+
+* Požadavek proběhl v pořádku, token je platný
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+### can_read_user
+
+Zkontroluje, zda token může nebo nemůže číst vybraného uživatele. Uživatele lze číst, pokud je vybraný uživatel shodný s uživatelem v tokenu, nebo pokud je úroveň oprávnění tokenu vyšší než úroveň oprávnění vybraného uživatele (1 - user, 2 - staff, 3 - admin, 4 - sysadmin).
+
+**Vstupní data**
+
+* _string_ `endpoint` ("can_read_user") (povinné)
+* _string_ `token` (povinné)
+* _string_ `username` (povinné)
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _boolean_
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Uživatelské jméno není zadáno
+
+### can_read_tournament
+
+Zkontroluje, zda token může nebo nemůže číst vybraný turnaj. Turnaj lze číst, pokud náleží uživateli v tokenu, nebo pokud je úroveň oprávnění tokenu vyšší než úroveň oprávnění majitele turnaje (1 - user, 2 - staff, 3 - admin, 4 - sysadmin), nebo pokud je turnaj veřejný. V případě, že token není zadán nebo je neplatný, lze číst pouze veřejné turnaje.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("can_read_tournament") (povinné)
+* _string_ `token` (nepovinné, výchozí hodnota: _null_)
+* _integer_ `tournament_id` (povinné)
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _boolean_
+
+* Požadavek proběhl v pořádku
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Turnajový identifikátor není zadán
