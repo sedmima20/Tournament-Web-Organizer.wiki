@@ -112,3 +112,68 @@ Návratová hodnota: _boolean_
 Návratová hodnota: nic
 
 * Turnajový identifikátor není zadán
+
+### can_read_player
+
+Zkontroluje, zda token může nebo nemůže číst vybraného hráče. Hráče lze číst, pokud náleží turnaji, který náleží uživateli v tokenu, nebo pokud je úroveň oprávnění tokenu vyšší než úroveň oprávnění majitele odpovídajícího turnaje (1 - user, 2 - staff, 3 - admin, 4 - sysadmin), nebo pokud je odpovídající turnaj veřejný. V případě, že token není zadán nebo je neplatný, lze číst pouze hráče náležící veřejným turnajům.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("can_read_player") (povinné)
+* _string_ `token` (nepovinné, výchozí hodnota: _null_)
+* _integer_ `player_id` (povinné)
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _boolean_
+
+* Požadavek proběhl v pořádku
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Identifikátor hráče není zadán
+
+### can_read_match
+
+Zkontroluje, zda token může nebo nemůže číst vybraný zápas. Zápas lze číst, pokud náleží turnaji, který náleží uživateli v tokenu, nebo pokud je úroveň oprávnění tokenu vyšší než úroveň oprávnění majitele odpovídajícího turnaje (1 - user, 2 - staff, 3 - admin, 4 - sysadmin), nebo pokud je odpovídající turnaj veřejný. V případě, že token není zadán nebo je neplatný, lze číst pouze zápasy náležící veřejným turnajům.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("can_read_match") (povinné)
+* _string_ `token` (nepovinné, výchozí hodnota: _null_)
+* _integer_ `match_id` (povinné)
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _boolean_
+
+* Požadavek proběhl v pořádku
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Identifikátor zápasu není zadán
+
+### can_read_changelog
+
+Zkontroluje, zda token může nebo nemůže číst changelog. Changelog lze číst, pokud je úroveň oprávnění tokenu 3 (admin) nebo 4 (sysadmin).
+
+**Vstupní data**
+
+* _string_ `endpoint` ("can_read_changelog") (povinné)
+* _string_ `token` (povinné)
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _boolean_
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
