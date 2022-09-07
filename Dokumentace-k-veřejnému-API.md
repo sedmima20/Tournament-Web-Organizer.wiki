@@ -177,3 +177,58 @@ Návratová hodnota: _boolean_
 Návratová hodnota: nic
 
 * Token není zadán nebo je neplatný
+
+### can_write_user
+
+Zkontroluje, zda token může nebo nemůže přepisovat vybraného uživatele. Uživatele lze přepisovat, pokud je vybraný uživatel shodný s uživatelem v tokenu, nebo pokud je úroveň oprávnění tokenu vyšší než úroveň oprávnění vybraného uživatele (1 - user, 2 - staff, 3 - admin, 4 - sysadmin) a zároveň stejná nebo vyšší než 3 (admin).
+
+**Vstupní data**
+
+* _string_ `endpoint` ("can_write_user") (povinné)
+* _string_ `token` (povinné)
+* _string_ `username` (povinné)
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _boolean_
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Uživatelské jméno není zadáno
+
+### can_write_user_type
+
+Zkontroluje, zda token může nebo nemůže přepisovat úroveň oprávnění vybraného uživatele. Úroveň oprávnění uživatele lze přepisovat, pokud jsou splněny podmínky koncového bodu "can_write_user" a zároveň pokud je nová úroveň oprávnění (ta, kterou chce token uživateli přidělit) nižší než úroveň oprávnění tokenu (1 - user, 2 - staff, 3 - admin, 4 - sysadmin).
+
+**Vstupní data**
+
+* _string_ `endpoint` ("can_write_user_type") (povinné)
+* _string_ `token` (povinné)
+* _string_ `username` (povinné)
+* _string_ `new_user_type` ("user", "staff", "admin", "sysadmin") (povinné)
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _boolean_
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Některý z povinných parametrů není zadán
