@@ -232,3 +232,84 @@ Návratová hodnota: nic
 Návratová hodnota: nic
 
 * Některý z povinných parametrů není zadán
+
+### can_write_tournament
+
+Zkontroluje, zda token může nebo nemůže přepisovat vybraný turnaj. Turnaj lze přepisovat, pokud náleží uživateli v tokenu, nebo pokud je úroveň oprávnění tokenu vyšší než úroveň oprávnění majitele turnaje (1 - user, 2 - staff, 3 - admin, 4 - sysadmin) a zároveň stejná nebo vyšší než 3 (admin).
+
+**Vstupní data**
+
+* _string_ `endpoint` ("can_write_tournament") (povinné)
+* _string_ `token` (povinné)
+* _integer_ `tournament_id` (povinné)
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _boolean_
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Turnajový identifikátor není zadán
+
+### can_write_player
+
+Zkontroluje, zda token může nebo nemůže přepisovat vybraného hráče. Hráče lze přepisovat, pokud náleží turnaji, který náleží uživateli v tokenu, nebo pokud je úroveň oprávnění tokenu vyšší než úroveň oprávnění majitele odpovídajícího turnaje (1 - user, 2 - staff, 3 - admin, 4 - sysadmin) a zároveň stejná nebo vyšší než 3 (admin).
+
+**Vstupní data**
+
+* _string_ `endpoint` ("can_write_player") (povinné)
+* _string_ `token` (povinné)
+* _integer_ `player_id` (povinné)
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _boolean_
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Identifikátor hráče není zadán
+
+### can_write_match
+
+Zkontroluje, zda token může nebo nemůže přepisovat vybraný zápas. Zápas lze přepisovat, pokud náleží turnaji, který náleží uživateli v tokenu, nebo pokud je úroveň oprávnění tokenu vyšší než úroveň oprávnění majitele odpovídajícího turnaje (1 - user, 2 - staff, 3 - admin, 4 - sysadmin) a zároveň stejná nebo vyšší než 3 (admin).
+
+**Vstupní data**
+
+* _string_ `endpoint` ("can_write_match") (povinné)
+* _string_ `token` (povinné)
+* _integer_ `match_id` (povinné)
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _boolean_
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Identifikátor zápasu není zadán
