@@ -1,4 +1,4 @@
-Vítejte na stránkách oficiální dokumentace k veřejnému API turnajového softwaru [doplň jméno]. Autorem resource serveru, včetně API a tohoto dokumentu, je Martin Sedmihradský.
+Vítejte na stránkách oficiální dokumentace k veřejnému API turnajového softwaru "Tournament Web-Organizer". Autorem resource serveru, včetně API a tohoto dokumentu, je Martin Sedmihradský.
 
 Tento dokument podléhá licenci Creative Commons Uveďte původ-Neužívejte komerčně-Nezpracovávejte 4.0 Mezinárodní. Pro získání kopie plného znění licenčních podmínek navštivte http://creativecommons.org/licenses/by-nc-nd/4.0/ nebo požádejte písemně na adrese Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
 
@@ -21,7 +21,7 @@ Dále také berete na vědomí, že jsme oprávněni kdykoli provoz tohoto API o
 
 Používáním jakéhokoli softwaru vytvořeného třetí stranou, který pracuje s tímto API, berete na vědomí, že této třetí straně udělujete úplný přístup ke svému uživatelskému účtu, a že to děláte na vlastní riziko. Výjimkou je, pokud se daný software nachází na seznamu důvěryhodných softwarů níže:
 
-* [GitHub Pages tohoto repository](doplň)
+* [Tournament Web-Organizer (GitHub Pages tohoto repository)](doplň)
 * [Scratch Wars Zone](https://scratchwars.zone/)
 
 ## Základní informace
