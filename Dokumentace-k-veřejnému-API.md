@@ -315,3 +315,67 @@ Návratová hodnota: nic
 Návratová hodnota: nic
 
 * Identifikátor zápasu není zadán
+
+## Koncové body - changelog
+
+### read_changelog
+
+Vrátí záznamy uložené v changelogu (od nejnovějších po nejstarší). Je podporován výběr konkrétního čísla stránky, výběr počtu záznamů na jednu stránku (maximálně 1000) a filtrování pomocí regulárních výrazů. Token musí mít oprávnění číst changelog, viz koncový bod can_read_changelog.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("read_changelog") (povinné)
+* _string_ `token` (povinné)
+* _integer_ `page` (nepovinné, výchozí hodnota: 1)
+* _integer_ `records_on_page` (nepovinné, výchozí hodnota: 50)
+* _string_ `changer_filter` (nepovinné, výchozí hodnota: "%%")
+* _string_ `subject_type_filter` ("user", "tournament", "unknown", "%%") (nepovinné, výchozí hodnota: "%%")
+* _string_ `subject_filter` (nepovinné, výchozí hodnota: "%%")
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _array_
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Subject type, který byl zadán do filtru, neexistuje
+* Token nemá oprávnění číst changelog
+
+### count_changelog_records
+
+Vrátí počet záznamů uložených v changelogu. Je podporováno filtrování pomocí regulárních výrazů. Token musí mít oprávnění číst changelog, viz koncový bod can_read_changelog.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("count_changelog_records") (povinné)
+* _string_ `token` (povinné)
+* _string_ `changer_filter` (nepovinné, výchozí hodnota: "%%")
+* _string_ `subject_type_filter` ("user", "tournament", "unknown", "%%") (nepovinné, výchozí hodnota: "%%")
+* _string_ `subject_filter` (nepovinné, výchozí hodnota: "%%")
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _integer_
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Subject type, který byl zadán do filtru, neexistuje
+* Token nemá oprávnění číst changelog
