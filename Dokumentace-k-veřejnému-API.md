@@ -1,4 +1,6 @@
-Vítejte na stránkách oficiální dokumentace k veřejnému API turnajového softwaru [doplň jméno]. Autorem resource serveru, včetně tohoto API, je Martin Sedmihradský.
+Vítejte na stránkách oficiální dokumentace k veřejnému API turnajového softwaru [doplň jméno]. Autorem resource serveru, včetně API a tohoto dokumentu, je Martin Sedmihradský.
+
+Tento dokument podléhá licenci Creative Commons Uveďte původ-Neužívejte komerčně-Nezpracovávejte 4.0 Mezinárodní. Pro získání kopie plného znění licenčních podmínek navštivte http://creativecommons.org/licenses/by-nc-nd/4.0/ nebo požádejte písemně na adrese Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
 
 ## Pravidla & zřeknutí se odpovědnosti
 
