@@ -557,3 +557,98 @@ Návratová hodnota: nic
 
 * Token nemá oprávnění přepisovat vybraného uživatele
 * Název turnaje má méně než 1 znak
+
+### update_user
+
+Aktualizuje vybraného uživatele. Budou aktualizována pouze ta data, která v požadavku upřesníme. Token musí mít oprávnění přepisovat vybraného uživatele, viz koncový bod can_write_user. V případě, že se pokoušíme aktualizovat user type, podmínky koncového bodu can_write_user_type musí být splněny také.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("update_user") (povinné)
+* _string_ `token` (povinné)
+* _string_ `username` (nepovinné, výchozí hodnota: _username z tokenu_)
+* _string_ `new_username` (nepovinné, výchozí hodnota: _null_)
+* _string_ `new_password` (nepovinné, výchozí hodnota: _null_)
+* _string_ `new_type` ("user", "staff", "admin", "sysadmin", _null_) (nepovinné, výchozí hodnota: _null_)
+
+**Výstupní data**
+
+`204 No Content`
+Návratová hodnota: nic
+
+* Požadavek proběhl v pořádku
+
+`200 OK`
+Návratová hodnota: _string_
+
+* Požadavek proběhl v pořádku a byl vygenerován nový platný token (v případě, že bylo aktualizováno uživatelské jméno a tím došlo ke zneplatnění původního tokenu)
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Token nemá oprávnění přepisovat vybraného uživatele
+* Token nemá oprávnění přepsat user type vybraného uživatele
+* Uživatelské jméno je již obsazeno
+* Heslo má méně než 8 znaků
+* Nejsou zadána žádná nová data pro aktualizaci uživatele
+
+### wipe_all_tournaments
+
+Vymaže všechny turnaje náležící vybranému uživateli. Token musí mít oprávnění přepisovat vybraného uživatele, viz koncový bod can_write_user.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("wipe_all_tournaments") (povinné)
+* _string_ `token` (povinné)
+* _string_ `username` (nepovinné, výchozí hodnota: _username z tokenu_)
+
+**Výstupní data**
+
+`204 No Content`
+Návratová hodnota: nic
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Token nemá oprávnění přepisovat vybraného uživatele
+
+### delete_user
+
+Vymaže účet vybraného uživatele. Token musí mít oprávnění přepisovat vybraného uživatele, viz koncový bod can_write_user.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("delete_user") (povinné)
+* _string_ `token` (povinné)
+* _string_ `username` (nepovinné, výchozí hodnota: _username z tokenu_)
+
+**Výstupní data**
+
+`204 No Content`
+Návratová hodnota: nic
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Token nemá oprávnění přepisovat vybraného uživatele
+
+## Koncové body - turnaje
