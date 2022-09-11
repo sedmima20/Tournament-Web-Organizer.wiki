@@ -460,3 +460,66 @@ Návratová hodnota: nic
 Návratová hodnota: nic
 
 * Nesprávné přihlašovací údaje
+
+### is_sw_app_id_linked
+
+Již brzy!
+
+### link_sw
+
+Již brzy!
+
+### login_via_sw
+
+Již brzy!
+
+### unlink_sw
+
+Již brzy!
+
+### get_user
+
+Vrátí všechna čitelná data vybraného uživatele. Token musí mít oprávnění číst vybraného uživatele, viz koncový bod can_read_user.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("get_user") (povinné)
+* _string_ `token` (povinné)
+* _string_ `username` (nepovinné, výchozí hodnota: _username z tokenu_)
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _array_
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Token nemá oprávnění číst vybraného uživatele
+
+### get_user_tournaments
+
+Vrátí všechna čitelná data všech turnajů vybraného uživatele (od nejnovějších po nejstarší). Je podporován výběr konkrétního čísla stránky, výběr počtu záznamů na jednu stránku (maximálně 400) a filtrování pomocí regulárních výrazů. Pro přečtení soukromých turnajů musí mít token oprávnění číst vybraného uživatele, viz koncový bod can_read_user. V případě, že token není zadán, je neplatný nebo nemá oprávnění číst vybraného uživatele, budou vráceny pouze veřejné turnaje náležící vybranému uživateli.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("get_user_tournaments") (povinné)
+* _string_ `token` (nepovinné, výchozí hodnota: _null_)
+* _string_ `username` (nepovinné, výchozí hodnota: _username z tokenu_)
+* _integer_ `page` (nepovinné, výchozí hodnota: 1)
+* _integer_ `records_on_page` (nepovinné, výchozí hodnota: 20)
+* _string_ `name_filter` (nepovinné, výchozí hodnota: "%%")
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _array_
+
+* Požadavek proběhl v pořádku
