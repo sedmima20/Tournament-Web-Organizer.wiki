@@ -379,3 +379,84 @@ Návratová hodnota: nic
 
 * Subject type, který byl zadán do filtru, neexistuje
 * Token nemá oprávnění číst changelog
+
+## Koncové body - uživatelé
+
+### is_username_available
+
+Zkontroluje, zda je uživatelské jméno volné, respektive k dispozici pro registraci nového uživatele.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("is_username_available") (povinné)
+* _string_ `username` (povinné)
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _boolean_
+
+* Požadavek proběhl v pořádku
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Uživatelské jméno není zadáno
+
+### register
+
+Zaregistruje nového uživatele do systému.
+
+Pozn.: Tento koncový bod může být ve fázi uzavřeného beta testování nedostupný. V takovém případě se s požadavkem na registraci nového uživatele obraťte na majitele tohoto GitHub repository.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("register") (povinné)
+* _string_ `username` (povinné)
+* _string_ `password` (povinné)
+
+**Výstupní data**
+
+`201 Created`
+Návratová hodnota: nic
+
+* Požadavek proběhl v pořádku
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Některý z povinných parametrů není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Uživatelské jméno je již obsazeno
+* Heslo má méně než 8 znaků
+* Software je ve fázi uzavřeného beta testování a tento koncový bod je dočasně nedostupný
+
+### login
+
+Zkontroluje přihlašovací údaje a v případě, že jsou správné, vrátí token.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("login") (povinné)
+* _string_ `username` (povinné)
+* _string_ `password` (povinné)
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _string_
+
+* Požadavek proběhl v pořádku
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Některý z povinných parametrů není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Nesprávné přihlašovací údaje
