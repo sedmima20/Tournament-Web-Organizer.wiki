@@ -523,3 +523,37 @@ Vrátí všechna čitelná data všech turnajů vybraného uživatele (od nejnov
 Návratová hodnota: _array_
 
 * Požadavek proběhl v pořádku
+
+### create_tournament
+
+Vytvoří nový turnaj a přiřadí ho k vybranému uživateli. Token musí mít oprávnění přepisovat vybraného uživatele, viz koncový bod can_write_user.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("create_tournament") (povinné)
+* _string_ `token` (povinné)
+* _string_ `username` (nepovinné, výchozí hodnota: _username z tokenu_)
+* _string_ `name` (povinné)
+
+**Výstupní data**
+
+`201 Created`
+Návratová hodnota: nic
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Název turnaje není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Token nemá oprávnění přepisovat vybraného uživatele
+* Název turnaje má méně než 1 znak
