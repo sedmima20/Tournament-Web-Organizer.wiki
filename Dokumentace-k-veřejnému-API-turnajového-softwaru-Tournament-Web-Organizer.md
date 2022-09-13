@@ -652,3 +652,88 @@ Návratová hodnota: nic
 * Token nemá oprávnění přepisovat vybraného uživatele
 
 ## Koncové body - turnaje
+
+### get_tournament
+
+Vrátí všechna čitelná data vybraného turnaje. Pro přečtení soukromého turnaje musí mít token oprávnění číst vybraný turnaj, viz koncový bod can_read_tournament. V případě, že token není zadán, je neplatný nebo nemá oprávnění, mohou být vrácena pouze data veřejného turnaje.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("get_tournament") (povinné)
+* _string_ `token` (nepovinné, výchozí hodnota: _null_)
+* _integer_ `tournament_id` (povinné)
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _array_
+
+* Požadavek proběhl v pořádku
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Identifikátor turnaje není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Turnaj je soukromý a token není zadán, je neplatný nebo nemá oprávnění číst vybraný turnaj
+
+### get_tournament_players
+
+Vrátí všechna čitelná data všech hráčů vybraného turnaje. Jsou podporovány dva režimy řazení - normal (od nejstarších po nejnovější) a ranking (dle umístění v turnaji). Pro přečtení hráčů soukromého turnaje musí mít token oprávnění číst vybraný turnaj, viz koncový bod can_read_tournament. V případě, že token není zadán, je neplatný nebo nemá oprávnění, mohou být vrácena pouze data hráčů, kteří náleží veřejnému turnaji.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("get_tournament_players") (povinné)
+* _string_ `token` (nepovinné, výchozí hodnota: _null_)
+* _integer_ `tournament_id` (povinné)
+* _string_ `order` ("normal", "ranking") (nepovinné, výchozí hodnota: "normal")
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _array_
+
+* Požadavek proběhl v pořádku
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Identifikátor turnaje není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Turnaj je soukromý a token není zadán, je neplatný nebo nemá oprávnění číst vybraný turnaj
+* Zadaný režim řazení hráčů neexistuje
+
+### get_tournament_matches
+
+Vrátí všechna čitelná data všech zápasů vybraného turnaje nebo vybraného kola turnaje. Pro přečtení zápasů soukromého turnaje musí mít token oprávnění číst vybraný turnaj, viz koncový bod can_read_tournament. V případě, že token není zadán, je neplatný nebo nemá oprávnění, mohou být vrácena pouze data zápasů, které náleží veřejnému turnaji.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("get_tournament_matches") (povinné)
+* _string_ `token` (nepovinné, výchozí hodnota: _null_)
+* _integer_ `tournament_id` (povinné)
+* _integer_ `round` (nepovinné, výchozí hodnota: _null_)
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _array_
+
+* Požadavek proběhl v pořádku
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Identifikátor turnaje není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Turnaj je soukromý a token není zadán, je neplatný nebo nemá oprávnění číst vybraný turnaj
+* Zadané číslo kola je nulové nebo záporné
