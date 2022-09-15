@@ -737,3 +737,162 @@ Návratová hodnota: nic
 
 * Turnaj je soukromý a token není zadán, je neplatný nebo nemá oprávnění číst vybraný turnaj
 * Zadané číslo kola je nulové nebo záporné
+
+### add_player
+
+Vytvoří a přidá nového hráče do turnaje. Tuto akci nelze provést po uzavření turnaje. Token musí mít oprávnění přepisovat vybraný turnaj, viz koncový bod can_write_tournament.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("add_player") (povinné)
+* _string_ `token` (povinné)
+* _integer_ `tournament_id` (povinné)
+* _string_ `name` (povinné)
+
+**Výstupní data**
+
+`201 Created`
+Návratová hodnota: nic
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Některý z povinných parametrů není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Token nemá oprávnění přepisovat vybraný turnaj
+* Jméno hráče má méně než 1 znak
+* Turnaj je již uzavřen
+* Počet hráčů dosáhl maximální hodnoty (200)
+
+### update_tournament
+
+Aktualizuje vybraný turnaj. Budou aktualizována pouze ta data, která v požadavku upřesníme. Tuto akci nelze provést po uzavření turnaje. Token musí mít oprávnění přepisovat vybraný turnaj, viz koncový bod can_write_tournament.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("update_tournament") (povinné)
+* _string_ `token` (povinné)
+* _integer_ `tournament_id` (povinné)
+* _string_ `new_name` (nepovinné, výchozí hodnota: _null_)
+* _string_ `new_description` (nepovinné, výchozí hodnota: _null_)
+* _integer_ `new_rounds` (nepovinné, výchozí hodnota: _null_)
+* _string_ `new_visibility` ("public", "private", _null_) (nepovinné, výchozí hodnota: _null_)
+
+**Výstupní data**
+
+`204 No Content`
+Návratová hodnota: nic
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Identifikátor turnaje není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Token nemá oprávnění přepisovat vybraný turnaj
+* Název turnaje má méně než 1 znak
+* Popis turnaje má méně než 1 znak
+* Počet kol je nulový nebo záporný
+* Počet kol je menší než číslo aktuálně probíhajícího kola
+* Zadaná viditelnost turnaje neexistuje
+* Turnaj je již uzavřen
+* Nejsou zadána žádná nová data pro aktualizaci turnaje
+
+### wipe_all_players
+
+Vymaže všechny hráče vybraného turnaje. Tuto akci lze provést pouze v přípravné fázi turnaje. Token musí mít oprávnění přepisovat vybraný turnaj, viz koncový bod can_write_tournament.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("wipe_all_players") (povinné)
+* _string_ `token` (povinné)
+* _integer_ `tournament_id` (povinné)
+
+**Výstupní data**
+
+`204 No Content`
+Návratová hodnota: nic
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Identifikátor turnaje není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Token nemá oprávnění přepisovat vybraný turnaj
+* Turnaj není v přípravné fázi
+
+### delete_tournament
+
+Vymaže vybraný turnaj. Token musí mít oprávnění přepisovat vybraný turnaj, viz koncový bod can_write_tournament.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("delete_tournament") (povinné)
+* _string_ `token` (povinné)
+* _integer_ `tournament_id` (povinné)
+
+**Výstupní data**
+
+`204 No Content`
+Návratová hodnota: nic
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Identifikátor turnaje není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Token nemá oprávnění přepisovat vybraný turnaj
+
+### get_latest_public_tournaments
+
+Vrátí všechna čitelná data tří nejnovějších veřejných turnajů.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("get_latest_public_tournaments") (povinné)
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _array_
+
+* Požadavek proběhl v pořádku
