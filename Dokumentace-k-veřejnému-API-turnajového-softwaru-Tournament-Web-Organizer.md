@@ -896,3 +896,211 @@ Vrátí všechna čitelná data tří nejnovějších veřejných turnajů.
 Návratová hodnota: _array_
 
 * Požadavek proběhl v pořádku
+
+### start_tournament
+
+Spustí vybraný turnaj a nalosuje první kolo. Párování probíhá podle pravidel turnajového formátu [Monrad](https://en.wikipedia.org/wiki/Swiss-system_tournament#Monrad_system) (zjednodušený švýcarský systém). Hráči, kteří jsou označeni jako "vyloučeni z losování", nebudou do losování kola zapojeni. Tuto akci lze provést pouze v přípravné fázi turnaje, přičemž tato fáze bude provedením této akce ukončena a nahrazena probíhajícím turnajem. Token musí mít oprávnění přepisovat vybraný turnaj, viz koncový bod can_write_tournament.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("start_tournament") (povinné)
+* _string_ `token` (povinné)
+* _integer_ `tournament_id` (povinné)
+
+**Výstupní data**
+
+`204 No Content`
+Návratová hodnota: nic
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Identifikátor turnaje není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Token nemá oprávnění přepisovat vybraný turnaj
+* Turnaj není v přípravné fázi
+* V turnaji není ani jeden hráč, nebo jsou všichni hráči označeni jako "vyloučeni z losování"
+
+### start_next_round
+
+Nalosuje další kolo vybraného turnaje. Párování probíhá podle pravidel turnajového formátu [Monrad](https://en.wikipedia.org/wiki/Swiss-system_tournament#Monrad_system) (zjednodušený švýcarský systém). Hráči, kteří jsou označeni jako "vyloučeni z losování", nebudou do losování kola zapojeni. Tuto akci lze provést pouze, pokud turnaj probíhá. Token musí mít oprávnění přepisovat vybraný turnaj, viz koncový bod can_write_tournament.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("start_next_round") (povinné)
+* _string_ `token` (povinné)
+* _integer_ `tournament_id` (povinné)
+
+**Výstupní data**
+
+`204 No Content`
+Návratová hodnota: nic
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Identifikátor turnaje není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Token nemá oprávnění přepisovat vybraný turnaj
+* Turnaj neprobíhá (je v přípravné fázi nebo je již ukončen)
+* V turnaji není ani jeden hráč, nebo jsou všichni hráči označeni jako "vyloučeni z losování"
+* V turnaji je minimálně jeden hráč, pro kterého neexistuje vhodný soupeř (takový, s kterým v předchozích kolech ještě nehrál)
+* Bylo dosaženo nastaveného počtu kol
+
+### restart_round
+
+Restartuje (přelosuje) vybrané kolo vybraného turnaje. Všechny původní zápasy vybraného kola a případně všech následujících kol budou nenávratně smazány. Párování probíhá podle pravidel turnajového formátu [Monrad](https://en.wikipedia.org/wiki/Swiss-system_tournament#Monrad_system) (zjednodušený švýcarský systém). Hráči, kteří jsou označeni jako "vyloučeni z losování", nebudou do přelosování kola zapojeni. Tuto akci lze provést pouze, pokud turnaj probíhá. Token musí mít oprávnění přepisovat vybraný turnaj, viz koncový bod can_write_tournament.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("restart_round") (povinné)
+* _string_ `token` (povinné)
+* _integer_ `tournament_id` (povinné)
+* _integer_ `round` (povinné)
+
+**Výstupní data**
+
+`204 No Content`
+Návratová hodnota: nic
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Některý z povinných parametrů není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Token nemá oprávnění přepisovat vybraný turnaj
+* Turnaj neprobíhá (je v přípravné fázi nebo je již ukončen)
+* V turnaji není ani jeden hráč, nebo jsou všichni hráči označeni jako "vyloučeni z losování"
+* V turnaji je minimálně jeden hráč, pro kterého neexistuje vhodný soupeř (takový, s kterým v předchozích kolech ještě nehrál)
+* Zadané číslo kola je větší než číslo aktuálně probíhajícího kola
+
+### cancel_tournament
+
+Zruší vybraný turnaj, respektive smaže všechny existující zápasy. Tuto akci lze provést pouze, pokud turnaj probíhá, přičemž tato fáze bude provedením této akce zrušena a nahrazena přípravnou fází. Turnaj může být poté kdykoli znovuspuštěn. Token musí mít oprávnění přepisovat vybraný turnaj, viz koncový bod can_write_tournament.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("cancel_tournament") (povinné)
+* _string_ `token` (povinné)
+* _integer_ `tournament_id` (povinné)
+
+**Výstupní data**
+
+`204 No Content`
+Návratová hodnota: nic
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Identifikátor turnaje není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Token nemá oprávnění přepisovat vybraný turnaj
+* Turnaj neprobíhá (je v přípravné fázi nebo je již ukončen)
+
+### close_tournament
+
+Uzavře (zarchivuje) vybraný turnaj, respektive označí turnaj jako ukončený a znemožní provádění dalších aktualizací. Tuto akci lze provést pouze, pokud turnaj probíhá, přičemž tato fáze bude provedením této akce ukončena a nahrazena ukončeným turnajem. Turnaj může být poté kdykoli znovuotevřen. Token musí mít oprávnění přepisovat vybraný turnaj, viz koncový bod can_write_tournament.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("close_tournament") (povinné)
+* _string_ `token` (povinné)
+* _integer_ `tournament_id` (povinné)
+
+**Výstupní data**
+
+`204 No Content`
+Návratová hodnota: nic
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Identifikátor turnaje není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Token nemá oprávnění přepisovat vybraný turnaj
+* Turnaj neprobíhá (je v přípravné fázi nebo je již ukončen)
+
+### reopen_tournament
+
+Znovuotevře vybraný turnaj, respektive zruší archivaci vybraného turnaje. Tuto akci lze provést pouze, pokud je turnaj ukončen, přičemž tato fáze bude provedením této akce zrušena a nahrazena probíhajícím turnajem. Token musí mít oprávnění přepisovat vybraný turnaj, viz koncový bod can_write_tournament.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("reopen_tournament") (povinné)
+* _string_ `token` (povinné)
+* _integer_ `tournament_id` (povinné)
+
+**Výstupní data**
+
+`204 No Content`
+Návratová hodnota: nic
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Identifikátor turnaje není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Token nemá oprávnění přepisovat vybraný turnaj
+* Turnaj není ukončen (je v přípravné fázi nebo probíhá)
+
+## Koncové body - hráči
