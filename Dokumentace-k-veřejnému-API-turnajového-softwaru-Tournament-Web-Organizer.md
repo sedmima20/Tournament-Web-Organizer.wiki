@@ -1104,3 +1104,127 @@ Návratová hodnota: nic
 * Turnaj není ukončen (je v přípravné fázi nebo probíhá)
 
 ## Koncové body - hráči
+
+### get_player
+
+Vrátí všechna čitelná data vybraného hráče. Pro přečtení hráče, který náleží soukromému turnaji, musí mít token oprávnění číst tohoto hráče, viz koncový bod can_read_player. V případě, že token není zadán, je neplatný nebo nemá oprávnění, mohou být vrácena pouze data hráče, který náleží veřejnému turnaji.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("get_player") (povinné)
+* _string_ `token` (nepovinné, výchozí hodnota: _null_)
+* _integer_ `player_id` (povinné)
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _array_
+
+* Požadavek proběhl v pořádku
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Identifikátor hráče není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Turnaj, kterému hráč náleží, je soukromý a token není zadán, je neplatný nebo nemá oprávnění číst vybraného hráče
+
+### get_player_matches
+
+Vrátí všechna čitelná data všech zápasů, které hraje nebo odehrál vybraný hráč (od nejstarších po nejnovější). Pro přečtení zápasů, které náleží soukromému turnaji, musí mít token oprávnění číst vybraného hráče, viz koncový bod can_read_player. V případě, že token není zadán, je neplatný nebo nemá oprávnění, mohou být vrácena pouze data zápasů, které náleží veřejnému turnaji.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("get_player_matches") (povinné)
+* _string_ `token` (nepovinné, výchozí hodnota: _null_)
+* _integer_ `player_id` (povinné)
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _array_
+
+* Požadavek proběhl v pořádku
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Identifikátor hráče není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Turnaj, kterému hráč náleží, je soukromý a token není zadán, je neplatný nebo nemá oprávnění číst vybraného hráče
+
+### update_player
+
+Aktualizuje vybraného hráče. Budou aktualizována pouze ta data, která v požadavku upřesníme. Tuto akci nelze provést po uzavření turnaje, kterému hráč náleží. Token musí mít oprávnění přepisovat vybraného hráče, viz koncový bod can_write_player.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("update_player") (povinné)
+* _string_ `token` (povinné)
+* _integer_ `player_id` (povinné)
+* _string_ `new_name` (nepovinné, výchozí hodnota: _null_)
+* _integer_ `new_excluded` (0, 1, _null_) (nepovinné, výchozí hodnota: _null_)
+
+**Výstupní data**
+
+`204 No Content`
+Návratová hodnota: nic
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Identifikátor hráče není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Token nemá oprávnění přepisovat vybraného hráče
+* Jméno hráče má méně než 1 znak
+* Turnaj, kterému hráč náleží, je již uzavřen
+* Nejsou zadána žádná nová data pro aktualizaci hráče
+
+### delete_player
+
+Odstraní z turnaje vybraného hráče. Tuto akci nelze provést po uzavření turnaje, kterému hráč náleží. Token musí mít oprávnění přepisovat vybraného hráče, viz koncový bod can_write_player.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("delete_player") (povinné)
+* _string_ `token` (povinné)
+* _integer_ `player_id` (povinné)
+
+**Výstupní data**
+
+`204 No Content`
+Návratová hodnota: nic
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Identifikátor hráče není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Token nemá oprávnění přepisovat vybraného hráče
+* Turnaj, kterému hráč náleží, je již uzavřen
