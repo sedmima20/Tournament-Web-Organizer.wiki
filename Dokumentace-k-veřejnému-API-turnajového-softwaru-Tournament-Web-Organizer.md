@@ -1228,3 +1228,68 @@ Návratová hodnota: nic
 
 * Token nemá oprávnění přepisovat vybraného hráče
 * Turnaj, kterému hráč náleží, je již uzavřen
+
+## Koncové body - zápasy
+
+### get_match
+
+Vrátí všechna čitelná data vybraného zápasu. Pro přečtení zápasu, který náleží soukromému turnaji, musí mít token oprávnění číst tento zápas, viz koncový bod can_read_match. V případě, že token není zadán, je neplatný nebo nemá oprávnění, mohou být vrácena pouze data zápasu, který náleží veřejnému turnaji.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("get_match") (povinné)
+* _string_ `token` (nepovinné, výchozí hodnota: _null_)
+* _integer_ `match_id` (povinné)
+
+**Výstupní data**
+
+`200 OK`
+Návratová hodnota: _array_
+
+* Požadavek proběhl v pořádku
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Identifikátor zápasu není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Turnaj, kterému zápas náleží, je soukromý a token není zadán, je neplatný nebo nemá oprávnění číst vybraný zápas
+
+### update_match
+
+Aktualizuje vybraný zápas, respektive výsledek vybraného zápasu. Budou aktualizována pouze ta data, která v požadavku upřesníme. Tuto akci nelze provést po uzavření turnaje, kterému zápas náleží. Token musí mít oprávnění přepisovat vybraný zápas, viz koncový bod can_write_match.
+
+**Vstupní data**
+
+* _string_ `endpoint` ("update_match") (povinné)
+* _string_ `token` (povinné)
+* _integer_ `match_id` (povinné)
+* _integer_ `new_player1_wins` (nepovinné, výchozí hodnota: _null_)
+* _integer_ `new_player2_wins` (nepovinné, výchozí hodnota: _null_)
+
+**Výstupní data**
+
+`204 No Content`
+Návratová hodnota: nic
+
+* Požadavek proběhl v pořádku
+
+`401 Unauthorized`
+Návratová hodnota: nic
+
+* Token není zadán nebo je neplatný
+
+`400 Bad Request`
+Návratová hodnota: nic
+
+* Identifikátor zápasu není zadán
+
+`403 Forbidden`
+Návratová hodnota: nic
+
+* Token nemá oprávnění přepisovat vybraný zápas
+* Turnaj, kterému zápas náleží, je již uzavřen
+* Nejsou zadána žádná nová data pro aktualizaci zápasu
