@@ -21,7 +21,7 @@ Dále také berete na vědomí, že jsme oprávněni kdykoli provoz tohoto API o
 
 Používáním jakéhokoli softwaru vytvořeného třetí stranou, který pracuje s tímto API, berete na vědomí, že této třetí straně udělujete úplný přístup ke svému uživatelskému účtu, a že to děláte na vlastní riziko. Výjimkou je, pokud se daný software nachází na seznamu důvěryhodných softwarů níže:
 
-* [Tournament Web-Organizer (GitHub Pages tohoto repository)](doplň)
+* [Tournament Web-Organizer (GitHub Pages tohoto repository)](https://sedmima20.github.io/Tournament-Web-Organizer/)
 * [Scratch Wars Zone](https://scratchwars.zone/)
 
 ## Základní informace
