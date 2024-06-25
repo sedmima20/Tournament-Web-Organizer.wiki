@@ -37,7 +37,7 @@ V porovnání s jinými API je toto zjednodušené a osekané. Mezi hlavní rozd
 
 ### Jak začít
 
-API se nachází na [této adrese](https://sedmima20.sps-prosek.cz/projekty/php/turnajovy-software/index.php). Na tuto adresu může vaše aplikace odesílat POST požadavky. Každý takový požadavek server vyhodnotí a po provedení všech příslušných akcí vrátí stavový kód (vždy, ve stavovém řádku) a návratovou hodnotu v JSON formátu (někdy, v těle HTTP zprávy). Vaše aplikace pak získaná data může dekódovat a dále zpracovávat. Zkontrolujte dokumentaci vámi používaného programovacího jazyka a sami si zjistěte, jak můžete odeslat POST požadavek.
+API se nachází na [této adrese](https://sedmima20.sps-prosek.cz/projekty/php/turnajovy-software/index.php). Na tuto adresu může vaše aplikace odesílat POST požadavky (vstupní data v těle dotazu ve formátu `application/x-www-form-urlencoded`). Každý takový požadavek server vyhodnotí a po provedení všech příslušných akcí vrátí stavový kód (vždy, ve stavovém řádku) a návratovou hodnotu v JSON formátu (někdy, v těle HTTP zprávy). Vaše aplikace pak získaná data může dekódovat a dále zpracovávat. Zkontrolujte dokumentaci vámi používaného programovacího jazyka a sami si zjistěte, jak můžete odeslat POST požadavek.
 
 Součástí dat odesílaných v požadavku VŽDY musí být existující název koncového bodu (klíč: `endpoint`). V opačném případě bude vrácen stavový kód `400 Bad Request` (v případě nezadání koncového bodu) nebo `404 Not Found` (v případě zadání neexistujícího koncového bodu). Dále pak mohou být vyžadovány další povinné atributy v návaznosti na konkrétní koncové body. Seznam všech dostupných koncových bodů a jejich podrobný popis (včetně vyžadovaných dat, stavových kódů a návratových hodnot) se nachází dále v této dokumentaci.
 
