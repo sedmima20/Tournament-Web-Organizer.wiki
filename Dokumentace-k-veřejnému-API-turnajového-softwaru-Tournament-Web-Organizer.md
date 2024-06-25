@@ -19,10 +19,10 @@ Dále také berete na vědomí, že jsme oprávněni kdykoli provoz tohoto API o
 
 ### Jste-li koncový uživatel
 
-Používáním jakéhokoli softwaru vytvořeného třetí stranou, který pracuje s tímto API, berete na vědomí, že této třetí straně udělujete úplný přístup ke svému uživatelskému účtu, a že to děláte na vlastní riziko. Výjimkou je, pokud se daný software nachází na seznamu důvěryhodných softwarů níže:
+Používáním jakéhokoli softwaru vytvořeného třetí stranou, který pracuje s tímto API, berete na vědomí, že této třetí straně udělujete úplný přístup ke svému uživatelskému účtu, a že to děláte na vlastní riziko. Výjimkou je, pokud se daný software nachází na seznamu důvěryhodných softwarů níže, za které zodpovídáme:
 
 * [Tournament Web-Organizer (GitHub Pages tohoto repository)](https://sedmima20.github.io/Tournament-Web-Organizer/)
-* [Scratch Wars Zone](https://scratchwars.zone/)
+* [Scratch Wars Zone (oficiální kalendář akcí a turnajů ve sběratelské karetní hře Scratch Wars)](https://scratchwars.zone/)
 
 ## Základní informace
 
